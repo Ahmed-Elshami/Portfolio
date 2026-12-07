@@ -1,371 +1,434 @@
-
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmed Elshamy | Front-end Developer</title>
+  <meta name="description" content="Ahmed Elshamy — Front-end developer specialized in React.js & Next.js, building fast, responsive, bilingual (Arabic / English) websites for brands like BAIC Egypt, Kasrawy Group, Jetour Egypt and more.">
+  <meta name="theme-color" content="#0b0f14">
+  <meta property="og:title" content="Ahmed Elshamy | Front-end Developer">
+  <meta property="og:description" content="Front-end developer (React.js & Next.js) — see my latest projects.">
+  <meta property="og:image" content="img/projects/14.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2300adb5'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2304151a'>AE</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-    <head>
-      <meta charset="UTF-8">
-        <link rel="stylesheet" href="css/bootstrap.min.css">
-        <link rel="stylesheet" href="css/all.min.css">
-        <link rel="stylesheet" href="css/owl.carousel.min.css">
-        <link rel="stylesheet" href="css/animate.css">
-        <link rel="stylesheet" href="css/style.css">
-        <title>Ahmed Elshamy</title>
-    </head>
-    <body>
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container">
+      <a class="brand" href="#home" aria-label="Ahmed Elshamy - Home"><span>El</span>shamy.</a>
 
-    <button id="topBtn" class="btn btn-dark">
-      <i class="fa fa-arrow-alt-circle-up"></i>
-    </button>
-    <div id="loading">
-      <i class="fa fa-spinner  fa-spin fa-4x text-white"></i>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark / light theme"></button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><i class="fas fa-bars"></i></button>
+      </div>
     </div>
+  </header>
 
-      <nav class="navbar navbar-expand-lg navbar-light  position-fixed w-100">
-        <div class="container">
-          <a class="navbar-brand" href="#"><span class="span1">El</span> shamy</a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-              <li class="nav-item">
-                <a class="nav-link " href="#home">Home</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#AboutMe">About Me</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#Knowledge">Knowledge</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#projects">Projects</a>
-              </li>
-               <li class="nav-item">
-                <a class="nav-link" href="#Contact-Me">Contact</a>
-              </li>
-         
-            </ul>
-            
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div id="particles-js" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="badge"><span class="dot"></span> Available for new projects</span>
+          <h1>Hi, I'm <span class="gradient-text">Ahmed Elshamy</span></h1>
+          <h2><span id="typed"></span></h2>
+          <p class="lead">I build fast, responsive and pixel-perfect websites &amp; web apps with React.js &amp; Next.js — from corporate and automotive platforms to industrial brands, in both Arabic &amp; English.</p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> View My Work</a>
+            <a href="cv/Ahmd-Elshami.pdf" download class="btn btn-ghost"><i class="fas fa-download"></i> Download CV</a>
+          </div>
+          <div class="social">
+            <a href="https://github.com/Ahmed-Elshami" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/ahmed-elshamy-001233220" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://wa.me/201278595739" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:ahmed.n.alshamy@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
           </div>
         </div>
-    </nav>
-    
-      <section id="home">
-        <div class="slider">
-        <div class="container">
-          <div class="row">
-            <div class="col-md-6">
-              <div class="home-caption">
-                <h2>Hello, I'm <span class="span2" id="element"></span></h2>
-                <h3>Front-end Developer</h3>
-                <a href="#projects">
-                  <button class="btn btn-info rounded mt-3">Latest Projects</button>
-                </a>
-                <div class="social-Icon mt-3">
-                  <a href="https://github.com/Ahmed-Elshami" target="_blank"><i class="fab fa-github"></i></a>
-                  <a href="https://www.linkedin.com/in/ahmed-elshamy-001233220" target="_blank"><i class="fab fa-linkedin"></i></a>
-                  <!-- <a href="https://www.facebook.com/profile.php?id=100006168739320&mibextid=ZbWKwL" target="_blank"><i class="fab fa-facebook"></i></a> -->
-                  <a href="https://wa.me/201278595739" target="_blank">
-                    <i class="fab fa-whatsapp"></i>
-                  </a>
-                  
-                  
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div id="particles-js"  class="h-100 w-100"></div>
-            </div>
+        <div class="hero-photo">
+          <div class="ring"></div>
+          <img src="img/03.jpeg" alt="Ahmed Elshamy" width="360" height="360" fetchpriority="high">
+        </div>
+      </div>
+      <a href="#about" class="scroll-down" aria-label="Scroll down"></a>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <div class="stats">
+      <div class="container">
+        <div class="stats-grid reveal">
+          <div class="stat"><strong class="gradient-text" data-count="10" data-suffix="+">0</strong><span>Live Projects</span></div>
+          <div class="stat"><strong class="gradient-text" data-count="9" data-suffix="+">0</strong><span>Brands Served</span></div>
+          <div class="stat"><strong class="gradient-text" data-count="100" data-suffix="%">0</strong><span>Responsive</span></div>
+          <div class="stat"><strong class="gradient-text">AR / EN</strong><span>RTL &amp; LTR Expert</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-img reveal">
+          <img src="img/03.jpeg" alt="Ahmed Elshamy portrait" loading="lazy" width="480" height="600">
+          <div class="exp-badge">
+            <i class="fas fa-code"></i>
+            <div><strong>Front-end</strong><small>React.js &amp; Next.js</small></div>
+          </div>
+        </div>
+
+        <div class="about-text reveal">
+          <span class="eyebrow">About Me</span>
+          <h3>Creative front-end developer turning designs into <span class="gradient-text">fast, delightful</span> experiences.</h3>
+          <p>I'm a committed front-end developer and JavaScript specialist with professional experience in HTML5, CSS3, JavaScript, React.js and Next.js. I care about clean code, smooth interactions and interfaces that look great on every screen.</p>
+          <p>I've shipped production websites for leading Egyptian brands across automotive, industrial, fintech and publishing — including fully bilingual Arabic / English (RTL) experiences.</p>
+          <ul class="info-list">
+            <li><i class="fas fa-user"></i> Ahmed Elshamy</li>
+            <li><i class="fas fa-map-marker-alt"></i> Egypt</li>
+            <li><i class="fas fa-envelope"></i> ahmed.n.alshamy@gmail.com</li>
+            <li><i class="fas fa-phone-alt"></i> +20 127 859 5739</li>
+          </ul>
+          <div class="hero-cta">
+            <a href="cv/Ahmd-Elshami.pdf" download class="btn btn-primary"><i class="fas fa-download"></i> Download CV</a>
+            <a href="#contact" class="btn btn-ghost"><i class="fas fa-paper-plane"></i> Hire Me</a>
           </div>
         </div>
       </div>
-      </section>
+    </section>
 
-      <section id="AboutMe">
-        <div class="container">
-          <div class="row about-mee">
-            <div class="col-md-5 photoMedia ">
-              <div class="photo">
-                <img data-wow-duration="4s" class="wow bounceInDown" src="./img/01.png">
-                <div class="sliderPhoto">
-                   <h4>Ahmed Elshamy</h4>
-                   <!-- <i class="fas fa-hand-holding-heart p-1"></i> -->
-                </div>
-              </div>
-            </div>
-            
-            <div class="col-md-6 captionMedia">
-              <div class="About-caption mt-5 text-left">
-              <h2 class="wow bounceInRight" data-wow-duration="3s"><span class="span2 " >About</span> Me</h2>
-              <h4 class="wow bounceInRight" data-wow-duration="5s">Creative front-end developer</h4>
-              <p class="wow bounceInRight" data-wow-duration="7s">A committed front-end developer with experience.
-                JavaScript specialist with professional experience in HTML5, CSS3, and React js.
-                Seeking to benefit from extensive development experience and hands-on training
-                Technical experience in a challenging role as a front-end developer, analytical skills and coding 
-                skills ..</p>
-                <a download="" href="cv/Ahmd-Elshami.pdf" target="_blank">
-                  <button class="btn btn-info mt-2 wow bounce"data-wow-duration="9s">Download CV</button>
-                </a>
-            </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="Knowledge" >
-        <div class="container wrapper1">
-          <div class="section-heading">
-            <h2><span class="span2">Kno</span>wledge</h2>
-          </div>
-          <div class="line"></div>
-          <div class="row">
-            <div class="col-md-4 KnowledgeMedia  ">
-                <div class="single-service wow bounceInLeft "data-wow-duration="3s">
-                  <div class="social">
-                    <i class="fas fa-laptop-code"></i>
-                  </div>
-                  <span></span>
-                  <h4 class="mb-2">
-                    Front-end Developer<br>(React.JS)</h4>
-                  <p class="fs-5">
-                    As a skilled software engineer, I have extensive experience in front-end development, and I seek to leverage extensive development experience, hands-on training and technical expertise in a challenging role as a front-end developer .                                    
-                   </p>
-
-                </div>
-                
-            </div>
-            <div class="col-md-4 KnowledgeMedia">
-              <div class="single-service wow bounceIn" data-wow-duration="2s">
-                <div class="social">
-                  <i class="fas fa-mobile-alt"></i>
-                </div>
-                <span></span>
-                <h4 class="mb-2">
-                  UI Developer
-                </h4>
-                <p class="fs-5">
-                  UI Developer with a lot of experience in this field. worked on designing all the projects I created. I have the ability to work on any project. Committed to constantly improving my skills and keeping up with the latest developments in the ever-evolving field of technology.             
-                </p>
-              </div>
-              
-          </div>
-          <div class="col-md-4 KnowledgeMedia">
-            <div class="single-service wow bounceInRight" data-wow-duration="3s">
-              <div class="social">
-                <i class="fas fa-pencil-alt"></i>
-              </div>
-              <span></span>
-              <h4 class="mb-2">
-               Front-end Designer</h4>
-              <p class="fs-5">
-                A creative, experienced front-end designer who is committed to every detail and on time. worked on many projects, whether design or construction, and I look forward to more. Committed to constantly improving my skills and keeping up with the latest developments .          
-              </p>
-            </div>
-        </div>
-      </section>
-      
-      <section id="projects">
-        <div class="container " >
-          <div class="heading-project">
-            <h2><span class="span2">Latest</span> Projects</h2>
-            <p class="progect-pargr">Check out the latest projects</p>
-            <div class="borderr"></div>
-          </div>
-          <div class="row mt-5 ">
-
-            <div class="col-md-4 mb-4 projectsMedia wow bounceInRight" data-wow-duration="2s">
-              <div class="project1">
-                <img src="./img/13.png">
-
-                <div class="slider-Photo text-center">
-                  <h5>egyptssc</h5>
-                  <a href="https://egyptssc.com/" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-               </div>
-              </div>
-            </div>
-            <div class="col-md-4 mb-4 projectsMedia wow bounceInRight" data-wow-duration="2s">
-              <div class="project1">
-                <img src="./img/8.png">
-
-                <div class="slider-Photo text-center">
-                  <h5>Orascom</h5>
-                  <a href="https://dev-iconcreations.com/2024/Orascom-website/public/en" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-               </div>
-              </div>
-            </div>
-            <div class="col-md-4 mb-4 projectsMedia wow bounceInRight" data-wow-duration="2s">
-              <div class="project1">
-                <img src="./img/9.png">
-
-                <div class="slider-Photo text-center">
-                  <h5>Nahdetmisr</h5>
-                  <a href="https://www.nahdetmisr.com/en/home" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-               </div>
-              </div>
-            </div>
-            <div class="col-md-4 mb-4 projectsMedia wow bounceInRight" data-wow-duration="3s">
-              <div class="project1">
-                <img src="./img/10.png">
-
-                <div class="slider-Photo text-center">
-                  <h5>Air-master</h5>
-                  <a href="https://dev-iconcreations.com/2024/air-master/public/en" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-               </div>
-              </div>
-            </div>
-            <div class="col-md-4 mb-4 projectsMedia wow bounceInRight" data-wow-duration="3s">
-              <div class="project1">
-                <img src="./img/11.png">
-
-                <div class="slider-Photo text-center">
-                  <h5>fintech-egypt</h5>
-                  <a href="https://fintech-egypt.com/" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-               </div>
-              </div>
-            </div>
-            <div class="col-md-4 mb-4 projectsMedia wow bounceInRight" data-wow-duration="3s">
-              <div class="project1">
-                <img src="./img/12.png">
-
-                <div class="slider-Photo text-center">
-                  <h5>jetouregypt</h5>
-                  <a href="https://jetouregypt.com/" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-               </div>
-              </div>
-            </div>
-
-
-            <!-- /////////////////////////////////////////////////////////////// -->
-            <div class="col-md-4 mb-4 projectsMedia wow bounceInRight" data-wow-duration="4s">
-              <div class="project1">
-                <img src="./img/7.png">
-
-                <div class="slider-Photo text-center">
-                  <h5>E-commerce-App (React.JS)</h5>
-                  <a href="https://ahmed-elshami.github.io/E-commerce_app/" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-               </div>
-              </div>
-            </div>
-            <!-- <div class="col-md-4 mb-4 projectsMedia wow bounceInRight" data-wow-duration="2s">
-              <div class="project1">
-                <img src="./img/1.png">
-
-                <div class="slider-Photo text-center">
-                  <h5>Trending Movies (React.JS)</h5>
-                  <a href="https://ahmed-elshami.github.io/moviesWebsite/" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-               </div>
-              </div>
-            </div>
-            <div class="col-md-4 mb-4 projectsMedia wow bounceInRight" data-wow-duration="2s">
-              <div class="project1">
-                <img src="./img/2.png">
-                <div class="slider-Photo text-center">
-                  <h5>Restaurant(JS.API)</h5>
-                  <a href="https://ahmed-elshami.github.io/Simple-Ajax-Using-API/" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-               </div>
-              </div>
-            </div>
-            <div class="col-md-4 mb-4 projectsMedia wow bounceInRight" data-wow-duration="4s">
-              <div class="project1">
-                <img src="./img/3.png">
-
-                <div class="slider-Photo text-center">
-                  <h5>Crud System(JS)</h5>
-                  <a href="https://ahmed-elshami.github.io/Crud/" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-               </div>
-              </div>
-            </div>
-            <div class="col-md-4 mb-4 projectsMedia wow bounceInRight" data-wow-duration="4s">
-              <div class="project1">
-                <img src="./img/4.png">
-                <div class="slider-Photo text-center">
-                  <h5 >Dom project by registration page(JS)</h5>
-                  <a href="https://ahmed-elshami.github.io/Dom-project-by-registration-page-JS/signUp.html" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-               </div>
-              </div>
-            </div>
-            <div class="col-md-4 mb-4 projectsMedia wow bounceInRight" data-wow-duration="4s">
-              <div class="project1">
-                <img src="./img/5.png">
-                <div class="slider-Photo text-center">
-                  <h5>Sports Venue</h5>
-                  <a href="https://ahmed-elshami.github.io/sports-venue/" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-               </div>
-              </div>
-            </div>
-            <div class="col-md-4 mb-4 projectsMedia wow bounceInRight" data-wow-duration="5s">
-              <div class="project1">
-                <img src="./img/6.png">
-                <div class="slider-Photo text-center">
-                  <h5>Angora</h5>
-                  <a href="https://ahmed-elshami.github.io/Angora/" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-               </div>
-              </div>
-            </div> -->
-          </div>
-
-          
-        </div>
-      </section>
-
-
-      <section id="Contact-Me">
-        <div class="container">
-          <div class="row">
-            <div class="col-md-6 contactMedia">
-              <div class="caption">
-                <h4>Contact <span class="span2">Me!</span> </h4>
-                <h6>If You Have Any Project In Your Mind</h6>
-                <p>I'm a front-end developer creating bold & brave interface design for companies all across the world .</p>
-              </div>
-              <div class="caption-2">
-                <p>+01278595739</p>
-                <p>ahmed.n.alshamy@gmail.com</p>
-              </div>
-                <div class="social-Icon mt-3">
-                  <a href="https://github.com/Ahmed-Elshami" target="_blank"><i class="fab fa-github"></i></a>
-                  <a href="https://www.linkedin.com/in/ahmed-elshamy-001233220" target="_blank"><i class="fab fa-linkedin"></i></a>
-                  <!-- <a href="https://www.facebook.com/profile.php?id=100006168739320&mibextid=ZbWKwL" target="_blank"><i class="fab fa-facebook"></i></a> -->
-                  <a href="https://wa.me/201278595739" target="_blank">
-                    <i class="fab fa-whatsapp"></i>
-                  </a>
-                </div>
-            </div>
-
-            <div class="col-md-6 mt-4 contactMedia2">
-              <form id="my-form"  action="https://formspree.io/f/mdorgzdq" method="POST" enctype="text/plain">
-                <input  class="form-control input-lg" name="name" type="text" required placeholder="Enter Name">
-                <input  class="form-control input-lg" name="email" type="email" required placeholder="Enter Email">
-                <textarea  class="form-control input-lg" type="text" name="message" required placeholder="How Can I Help You"></textarea>
-                <button id="my-form-button" class="btn btn-outline-info d-block my-3">Send Message</button>
-              </form>
-              <!-- <span id="char" class="span2">150 | Character Reamining</span>  -->
-              <p id="my-form-status"></p>
-    
-            </div>
-          </div>
+    <!-- ================= SERVICES / SKILLS ================= -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">What I Do</span>
+          <h2>Skills &amp; <span class="gradient-text">Expertise</span></h2>
+          <p>From idea to a polished, production-ready interface.</p>
         </div>
 
-      </section>
+        <div class="cards-3">
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+            <h3>Front-end Development</h3>
+            <p>Building modern, scalable web apps with React.js &amp; Next.js — SSR / SSG, SEO-friendly pages, clean architecture, reusable components and great performance.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+            <h3>Responsive UI Development</h3>
+            <p>Pixel-perfect, mobile-first interfaces that work beautifully on every device, with full Arabic RTL &amp; English support.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-pencil-ruler"></i></div>
+            <h3>Front-end Design</h3>
+            <p>Creative, detail-oriented designs with smooth animations and intuitive UX — delivered on time, every time.</p>
+          </article>
+        </div>
 
+        <div class="skills reveal">
+          <span class="skill"><i class="fab fa-html5" style="color:#e34f26"></i> HTML5</span>
+          <span class="skill"><i class="fab fa-css3-alt" style="color:#1572b6"></i> CSS3</span>
+          <span class="skill"><i class="fab fa-js" style="color:#f7df1e"></i> JavaScript (ES6+)</span>
+          <span class="skill"><i class="fab fa-react" style="color:#61dafb"></i> React.js</span>
+          <span class="skill"><span class="next-logo">N</span> Next.js</span>
+          <span class="skill"><i class="fab fa-bootstrap" style="color:#7952b3"></i> Bootstrap</span>
+          <span class="skill"><i class="fas fa-code" style="color:#0769ad"></i> jQuery</span>
+          <span class="skill"><i class="fas fa-plug" style="color:#00adb5"></i> REST APIs</span>
+          <span class="skill"><i class="fas fa-mobile-alt" style="color:#22c55e"></i> Responsive Design</span>
+          <span class="skill"><i class="fas fa-language" style="color:#f59e0b"></i> RTL / Multilingual</span>
+          <span class="skill"><i class="fab fa-git-alt" style="color:#f05032"></i> Git &amp; GitHub</span>
+        </div>
+      </div>
+    </section>
 
-          
-        
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Portfolio</span>
+          <h2>Latest <span class="gradient-text">Projects</span></h2>
+          <p>A selection of live websites I've built for real brands.</p>
+        </div>
 
+        <div class="filters reveal" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="automotive" aria-pressed="false">Automotive</button>
+          <button class="filter-btn" type="button" data-filter="corporate" aria-pressed="false">Corporate</button>
+          <button class="filter-btn" type="button" data-filter="apps" aria-pressed="false">Web Apps</button>
+        </div>
 
-      
+        <div class="projects-grid">
 
-    
-     <script src="js/popper.min.js"></script>  
-     <script src="js/bootstrap.min.js"></script> 
-     <script src="js/jquery-3.6.0.js"></script>
-     <script src="js/owl.carousel.min.js"></script>
-     <script src="js/typed.umd.js"></script>
-     <script src="js/wow.min.js"></script> 
-     <script src="js/particles.js"></script> 
-     <script src="js/app.js"></script> 
-    <script src="js/main.js"></script>
-    </body>
+          <!-- Eltawkeel -->
+          <article class="project-card reveal" data-category="automotive">
+            <a class="project-thumb" href="https://eltawkeel.com/ar" target="_blank" rel="noopener">
+              <span class="tag-new">New</span>
+              <img src="img/projects/14.jpg" alt="Eltawkeel website" loading="lazy">
+              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <div class="project-body">
+              <span class="cat">Automotive</span>
+              <h3>Eltawkeel</h3>
+              <p>Car marketplace to search, compare, finance &amp; insure new cars — with advanced filters and full Arabic RTL support.</p>
+              <div class="project-foot">
+                <div class="chips"><span>Marketplace</span><span>RTL</span><span>Responsive</span></div>
+                <a class="visit" href="https://eltawkeel.com/ar" target="_blank" rel="noopener" aria-label="Visit Eltawkeel"><i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- BAIC Egypt -->
+          <article class="project-card reveal" data-category="automotive">
+            <a class="project-thumb" href="https://baic-egypt.com/" target="_blank" rel="noopener">
+              <span class="tag-new">New</span>
+              <img src="img/projects/15.jpg" alt="BAIC Egypt website" loading="lazy">
+              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <div class="project-body">
+              <span class="cat">Automotive</span>
+              <h3>BAIC Egypt</h3>
+              <p>Official website of BAIC in Egypt — showcasing models, specs and dealer services with a premium, modern look.</p>
+              <div class="project-foot">
+                <div class="chips"><span>Brand Site</span><span>Models</span><span>Animations</span></div>
+                <a class="visit" href="https://baic-egypt.com/" target="_blank" rel="noopener" aria-label="Visit BAIC Egypt"><i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kasrawy Group -->
+          <article class="project-card reveal" data-category="corporate">
+            <a class="project-thumb" href="https://www.kasrawygroup.com/" target="_blank" rel="noopener">
+              <span class="tag-new">New</span>
+              <img src="img/projects/16.jpg" alt="Kasrawy Group website" loading="lazy">
+              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <div class="project-body">
+              <span class="cat">Corporate</span>
+              <h3>Kasrawy Group</h3>
+              <p>Corporate website for one of Egypt's leading groups in automotive, real estate, tourism &amp; logistics.</p>
+              <div class="project-foot">
+                <div class="chips"><span>Corporate</span><span>Multi-brand</span><span>Responsive</span></div>
+                <a class="visit" href="https://www.kasrawygroup.com/" target="_blank" rel="noopener" aria-label="Visit Kasrawy Group"><i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Takween AI -->
+          <article class="project-card reveal" data-category="corporate">
+            <a class="project-thumb" href="https://takweenai.com/#/en" target="_blank" rel="noopener">
+              <span class="tag-new">New</span>
+              <img src="img/projects/17.jpg" alt="Takween Advanced Industries website" loading="lazy">
+              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <div class="project-body">
+              <span class="cat">Industrial</span>
+              <h3>Takween Advanced Industries</h3>
+              <p>Bilingual corporate website for a Tadawul-listed Saudi leader in eco-friendly plastic packaging, with live share-price data.</p>
+              <div class="project-foot">
+                <div class="chips"><span>Corporate</span><span>SPA</span><span>AR / EN</span></div>
+                <a class="visit" href="https://takweenai.com/#/en" target="_blank" rel="noopener" aria-label="Visit Takween Advanced Industries"><i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Egypt SSC -->
+          <article class="project-card reveal" data-category="corporate">
+            <a class="project-thumb" href="https://egyptssc.com/" target="_blank" rel="noopener">
+              <img src="img/projects/13.jpg" alt="Egypt SSC website" loading="lazy">
+              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <div class="project-body">
+              <span class="cat">Corporate</span>
+              <h3>Egypt SSC</h3>
+              <p>Corporate website for a professional security &amp; guarding services company — bold, dark visuals with clear calls to action.</p>
+              <div class="project-foot">
+                <div class="chips"><span>Corporate</span><span>Security</span><span>AR / EN</span></div>
+                <a class="visit" href="https://egyptssc.com/" target="_blank" rel="noopener" aria-label="Visit Egypt SSC"><i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Jetour Egypt -->
+          <article class="project-card reveal" data-category="automotive">
+            <a class="project-thumb" href="https://jetouregypt.com/" target="_blank" rel="noopener">
+              <img src="img/projects/12.jpg" alt="Jetour Egypt website" loading="lazy">
+              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <div class="project-body">
+              <span class="cat">Automotive</span>
+              <h3>Jetour Egypt</h3>
+              <p>Official Jetour Egypt website presenting the car line-up, features and booking in a bold automotive style.</p>
+              <div class="project-foot">
+                <div class="chips"><span>Brand Site</span><span>AR / EN</span></div>
+                <a class="visit" href="https://jetouregypt.com/" target="_blank" rel="noopener" aria-label="Visit Jetour Egypt"><i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Nahdet Misr -->
+          <article class="project-card reveal" data-category="corporate">
+            <a class="project-thumb" href="https://www.nahdetmisr.com/en/home" target="_blank" rel="noopener">
+              <img src="img/projects/9.jpg" alt="Nahdet Misr website" loading="lazy">
+              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <div class="project-body">
+              <span class="cat">Publishing</span>
+              <h3>Nahdet Misr</h3>
+              <p>Website for one of Egypt's largest publishing houses — rich content, books and bilingual navigation.</p>
+              <div class="project-foot">
+                <div class="chips"><span>Publishing</span><span>AR / EN</span></div>
+                <a class="visit" href="https://www.nahdetmisr.com/en/home" target="_blank" rel="noopener" aria-label="Visit Nahdet Misr"><i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Fintech Egypt -->
+          <article class="project-card reveal" data-category="corporate">
+            <a class="project-thumb" href="https://fintech-egypt.com/" target="_blank" rel="noopener">
+              <img src="img/projects/11.jpg" alt="Fintech Egypt website" loading="lazy">
+              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <div class="project-body">
+              <span class="cat">Fintech</span>
+              <h3>Fintech Egypt</h3>
+              <p>Platform website for the fintech ecosystem in Egypt, with news, events and resources.</p>
+              <div class="project-foot">
+                <div class="chips"><span>Fintech</span><span>Responsive</span></div>
+                <a class="visit" href="https://fintech-egypt.com/" target="_blank" rel="noopener" aria-label="Visit Fintech Egypt"><i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Air Master -->
+          <article class="project-card reveal" data-category="corporate">
+            <a class="project-thumb" href="https://dev-iconcreations.com/2024/air-master/public/en" target="_blank" rel="noopener">
+              <img src="img/projects/10.jpg" alt="Air Master website" loading="lazy">
+              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <div class="project-body">
+              <span class="cat">Corporate</span>
+              <h3>Air Master</h3>
+              <p>Product-focused company website with a clean catalog layout and smooth browsing experience.</p>
+              <div class="project-foot">
+                <div class="chips"><span>Catalog</span><span>AR / EN</span></div>
+                <a class="visit" href="https://dev-iconcreations.com/2024/air-master/public/en" target="_blank" rel="noopener" aria-label="Visit Air Master"><i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- E-commerce App -->
+          <article class="project-card reveal" data-category="apps">
+            <a class="project-thumb" href="https://ahmed-elshami.github.io/E-commerce_app/" target="_blank" rel="noopener">
+              <img src="img/projects/7.jpg" alt="E-commerce React app" loading="lazy">
+              <span class="thumb-cta">Live Demo <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <div class="project-body">
+              <span class="cat">Web App</span>
+              <h3>E-commerce App</h3>
+              <p>React.js e-commerce application with product listing, cart and API integration.</p>
+              <div class="project-foot">
+                <div class="chips"><span>React.js</span><span>API</span></div>
+                <a class="visit" href="https://ahmed-elshami.github.io/E-commerce_app/" target="_blank" rel="noopener" aria-label="Open E-commerce App"><i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>Have a project <span class="gradient-text">in mind?</span></h2>
+          <p>Let's build something great together. Drop me a message and I'll reply as soon as possible.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards reveal">
+            <a class="contact-card" href="mailto:ahmed.n.alshamy@gmail.com">
+              <span class="ic"><i class="fas fa-envelope"></i></span>
+              <span><small>Email</small><strong>ahmed.n.alshamy@gmail.com</strong></span>
+            </a>
+            <a class="contact-card" href="tel:+201278595739">
+              <span class="ic"><i class="fas fa-phone-alt"></i></span>
+              <span><small>Phone</small><strong>+20 127 859 5739</strong></span>
+            </a>
+            <a class="contact-card" href="https://wa.me/201278595739" target="_blank" rel="noopener">
+              <span class="ic"><i class="fab fa-whatsapp"></i></span>
+              <span><small>WhatsApp</small><strong>Chat with me</strong></span>
+            </a>
+            <a class="contact-card" href="https://www.linkedin.com/in/ahmed-elshamy-001233220" target="_blank" rel="noopener">
+              <span class="ic"><i class="fab fa-linkedin-in"></i></span>
+              <span><small>LinkedIn</small><strong>Ahmed Elshamy</strong></span>
+            </a>
+          </div>
+
+          <form id="my-form" class="contact-form reveal" action="https://formspree.io/f/mdorgzdq" method="POST">
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Your Name</label>
+                <input id="name" name="name" type="text" required placeholder="John Doe" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="email">Your Email</label>
+                <input id="email" name="email" type="email" required placeholder="john@example.com" autocomplete="email">
+              </div>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required placeholder="Tell me about your project..."></textarea>
+            </div>
+            <button id="my-form-button" class="btn btn-primary" type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+            <p id="my-form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Ahmed Elshamy. Crafted with <i class="fas fa-heart" style="color:#ef4444"></i> &amp; code.</p>
+      <div class="social">
+        <a href="https://github.com/Ahmed-Elshami" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/ahmed-elshamy-001233220" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://wa.me/201278595739" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/201278595739" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <button id="topBtn" type="button" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="js/typed.umd.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+</body>
 </html>
