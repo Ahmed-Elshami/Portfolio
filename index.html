@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,11 +16,14 @@
   <link rel="stylesheet" href="css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script>
-    // Apply saved theme before paint to avoid a flash
+    // Apply saved theme & language before paint to avoid a flash
     (function () {
       var t = localStorage.getItem('theme');
       if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       document.documentElement.dataset.theme = t;
+      var l = localStorage.getItem('lang') || 'en';
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
     })();
   </script>
 </head>
@@ -30,19 +33,20 @@
   <!-- ================= NAVBAR ================= -->
   <header class="navbar">
     <div class="container">
-      <a class="brand" href="#home" aria-label="Ahmed Elshamy - Home"><span>El</span>shamy.</a>
+      <a class="brand" href="#home" aria-label="Ahmed Elshamy - Home" data-i18n-html="brandHtml"><span>El</span>shamy.</a>
 
       <nav>
         <ul class="nav-links" id="navLinks">
-          <li><a href="#home" class="active">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#home" class="active" data-i18n="navHome">Home</a></li>
+          <li><a href="#about" data-i18n="navAbout">About</a></li>
+          <li><a href="#services" data-i18n="navSkills">Skills</a></li>
+          <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
+          <li><a href="#contact" data-i18n="navContact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button" aria-label="التبديل إلى العربية"><i class="fas fa-globe"></i> AR</button>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark / light theme"></button>
         <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><i class="fas fa-bars"></i></button>
       </div>
@@ -55,13 +59,13 @@
       <div id="particles-js" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-text">
-          <span class="badge"><span class="dot"></span> Available for new projects</span>
-          <h1>Hi, I'm <span class="gradient-text">Ahmed Elshamy</span></h1>
+          <span class="badge"><span class="dot"></span> <span data-i18n="heroBadge">Available for new projects</span></span>
+          <h1 data-i18n-html="heroTitleHtml">Hi, I'm <span class="gradient-text">Ahmed Elshamy</span></h1>
           <h2><span id="typed"></span></h2>
-          <p class="lead">I build fast, responsive and pixel-perfect websites &amp; web apps with React.js &amp; Next.js — from corporate and automotive platforms to industrial brands, in both Arabic &amp; English.</p>
+          <p class="lead" data-i18n="heroLead">I build fast, responsive and pixel-perfect websites &amp; web apps with React.js &amp; Next.js — from corporate and automotive platforms to industrial brands, in both Arabic &amp; English.</p>
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> View My Work</a>
-            <a href="cv/Ahmd-Elshami.pdf" download class="btn btn-ghost"><i class="fas fa-download"></i> Download CV</a>
+            <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> <span data-i18n="ctaWork">View My Work</span></a>
+            <a href="cv/Ahmd-Elshami.pdf" download class="btn btn-ghost"><i class="fas fa-download"></i> <span data-i18n="ctaCv">Download CV</span></a>
           </div>
           <div class="social">
             <a href="https://github.com/Ahmed-Elshami" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
@@ -82,10 +86,10 @@
     <div class="stats">
       <div class="container">
         <div class="stats-grid reveal">
-          <div class="stat"><strong class="gradient-text" data-count="10" data-suffix="+">0</strong><span>Live Projects</span></div>
-          <div class="stat"><strong class="gradient-text" data-count="9" data-suffix="+">0</strong><span>Brands Served</span></div>
-          <div class="stat"><strong class="gradient-text" data-count="100" data-suffix="%">0</strong><span>Responsive</span></div>
-          <div class="stat"><strong class="gradient-text">AR / EN</strong><span>RTL &amp; LTR Expert</span></div>
+          <div class="stat"><strong class="gradient-text" data-count="10" data-suffix="+">0</strong><span data-i18n="statProjects">Live Projects</span></div>
+          <div class="stat"><strong class="gradient-text" data-count="9" data-suffix="+">0</strong><span data-i18n="statBrands">Brands Served</span></div>
+          <div class="stat"><strong class="gradient-text" data-count="100" data-suffix="%">0</strong><span data-i18n="statResponsive">Responsive</span></div>
+          <div class="stat"><strong class="gradient-text" data-i18n="statLangVal">AR / EN</strong><span data-i18n="statLangLabel">RTL &amp; LTR Expert</span></div>
         </div>
       </div>
     </div>
@@ -102,19 +106,19 @@
         </div>
 
         <div class="about-text reveal">
-          <span class="eyebrow">About Me</span>
-          <h3>Creative front-end developer turning designs into <span class="gradient-text">fast, delightful</span> experiences.</h3>
-          <p>I'm a committed front-end developer and JavaScript specialist with professional experience in HTML5, CSS3, JavaScript, React.js and Next.js. I care about clean code, smooth interactions and interfaces that look great on every screen.</p>
-          <p>I've shipped production websites for leading Egyptian brands across automotive, industrial, fintech and publishing — including fully bilingual Arabic / English (RTL) experiences.</p>
+          <span class="eyebrow" data-i18n="aboutEyebrow">About Me</span>
+          <h3 data-i18n-html="aboutTitleHtml">Creative front-end developer turning designs into <span class="gradient-text">fast, delightful</span> experiences.</h3>
+          <p data-i18n="aboutP1">I'm a committed front-end developer and JavaScript specialist with professional experience in HTML5, CSS3, JavaScript, React.js and Next.js. I care about clean code, smooth interactions and interfaces that look great on every screen.</p>
+          <p data-i18n="aboutP2">I've shipped production websites for leading Egyptian brands across automotive, industrial, fintech and publishing — including fully bilingual Arabic / English (RTL) experiences.</p>
           <ul class="info-list">
-            <li><i class="fas fa-user"></i> Ahmed Elshamy</li>
-            <li><i class="fas fa-map-marker-alt"></i> Egypt</li>
-            <li><i class="fas fa-envelope"></i> ahmed.n.alshamy@gmail.com</li>
-            <li><i class="fas fa-phone-alt"></i> +20 127 859 5739</li>
+            <li><i class="fas fa-user"></i> <span data-i18n="infoName">Ahmed Elshamy</span></li>
+            <li><i class="fas fa-map-marker-alt"></i> <span data-i18n="infoLocation">Egypt</span></li>
+            <li><i class="fas fa-envelope"></i> <span dir="ltr">ahmed.n.alshamy@gmail.com</span></li>
+            <li><i class="fas fa-phone-alt"></i> <span dir="ltr">+20 127 859 5739</span></li>
           </ul>
           <div class="hero-cta">
-            <a href="cv/Ahmd-Elshami.pdf" download class="btn btn-primary"><i class="fas fa-download"></i> Download CV</a>
-            <a href="#contact" class="btn btn-ghost"><i class="fas fa-paper-plane"></i> Hire Me</a>
+            <a href="cv/Ahmd-Elshami.pdf" download class="btn btn-primary"><i class="fas fa-download"></i> <span data-i18n="ctaCv">Download CV</span></a>
+            <a href="#contact" class="btn btn-ghost"><i class="fas fa-paper-plane"></i> <span data-i18n="ctaHire">Hire Me</span></a>
           </div>
         </div>
       </div>
@@ -124,26 +128,26 @@
     <section id="services">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">What I Do</span>
-          <h2>Skills &amp; <span class="gradient-text">Expertise</span></h2>
-          <p>From idea to a polished, production-ready interface.</p>
+          <span class="eyebrow" data-i18n="skillsEyebrow">What I Do</span>
+          <h2 data-i18n-html="skillsTitleHtml">Skills &amp; <span class="gradient-text">Expertise</span></h2>
+          <p data-i18n="skillsSub">From idea to a polished, production-ready interface.</p>
         </div>
 
         <div class="cards-3">
           <article class="service-card reveal">
             <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
-            <h3>Front-end Development</h3>
-            <p>Building modern, scalable web apps with React.js &amp; Next.js — SSR / SSG, SEO-friendly pages, clean architecture, reusable components and great performance.</p>
+            <h3 data-i18n="srv1Title">Front-end Development</h3>
+            <p data-i18n="srv1Desc">Building modern, scalable web apps with React.js &amp; Next.js — SSR / SSG, SEO-friendly pages, clean architecture, reusable components and great performance.</p>
           </article>
           <article class="service-card reveal">
             <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
-            <h3>Responsive UI Development</h3>
-            <p>Pixel-perfect, mobile-first interfaces that work beautifully on every device, with full Arabic RTL &amp; English support.</p>
+            <h3 data-i18n="srv2Title">Responsive UI Development</h3>
+            <p data-i18n="srv2Desc">Pixel-perfect, mobile-first interfaces that work beautifully on every device, with full Arabic RTL &amp; English support.</p>
           </article>
           <article class="service-card reveal">
             <div class="service-icon"><i class="fas fa-pencil-ruler"></i></div>
-            <h3>Front-end Design</h3>
-            <p>Creative, detail-oriented designs with smooth animations and intuitive UX — delivered on time, every time.</p>
+            <h3 data-i18n="srv3Title">Front-end Design</h3>
+            <p data-i18n="srv3Desc">Creative, detail-oriented designs with smooth animations and intuitive UX — delivered on time, every time.</p>
           </article>
         </div>
 
@@ -156,8 +160,8 @@
           <span class="skill"><i class="fab fa-bootstrap" style="color:#7952b3"></i> Bootstrap</span>
           <span class="skill"><i class="fas fa-code" style="color:#0769ad"></i> jQuery</span>
           <span class="skill"><i class="fas fa-plug" style="color:#00adb5"></i> REST APIs</span>
-          <span class="skill"><i class="fas fa-mobile-alt" style="color:#22c55e"></i> Responsive Design</span>
-          <span class="skill"><i class="fas fa-language" style="color:#f59e0b"></i> RTL / Multilingual</span>
+          <span class="skill"><i class="fas fa-mobile-alt" style="color:#22c55e"></i> <span data-i18n="skillResponsive">Responsive Design</span></span>
+          <span class="skill"><i class="fas fa-language" style="color:#f59e0b"></i> <span data-i18n="skillRtl">RTL / Multilingual</span></span>
           <span class="skill"><i class="fab fa-git-alt" style="color:#f05032"></i> Git &amp; GitHub</span>
         </div>
       </div>
@@ -167,16 +171,16 @@
     <section id="projects">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Portfolio</span>
-          <h2>Latest <span class="gradient-text">Projects</span></h2>
-          <p>A selection of live websites I've built for real brands.</p>
+          <span class="eyebrow" data-i18n="projectsEyebrow">Portfolio</span>
+          <h2 data-i18n-html="projectsTitleHtml">Latest <span class="gradient-text">Projects</span></h2>
+          <p data-i18n="projectsSub">A selection of live websites I've built for real brands.</p>
         </div>
 
         <div class="filters reveal" role="group" aria-label="Filter projects">
-          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-btn" type="button" data-filter="automotive" aria-pressed="false">Automotive</button>
-          <button class="filter-btn" type="button" data-filter="corporate" aria-pressed="false">Corporate</button>
-          <button class="filter-btn" type="button" data-filter="apps" aria-pressed="false">Web Apps</button>
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true"><span data-i18n="filterAll">All</span></button>
+          <button class="filter-btn" type="button" data-filter="automotive" aria-pressed="false"><span data-i18n="filterAuto">Automotive</span></button>
+          <button class="filter-btn" type="button" data-filter="corporate" aria-pressed="false"><span data-i18n="filterCorp">Corporate</span></button>
+          <button class="filter-btn" type="button" data-filter="apps" aria-pressed="false"><span data-i18n="filterApps">Web Apps</span></button>
         </div>
 
         <div class="projects-grid">
@@ -184,14 +188,14 @@
           <!-- Eltawkeel -->
           <article class="project-card reveal" data-category="automotive">
             <a class="project-thumb" href="https://eltawkeel.com/ar" target="_blank" rel="noopener">
-              <span class="tag-new">New</span>
+              <span class="tag-new" data-i18n="tagNew">New</span>
               <img src="img/projects/14.jpg" alt="Eltawkeel website" loading="lazy">
-              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+              <span class="thumb-cta"><span data-i18n="visitSite">Visit Website</span> <i class="fas fa-arrow-right"></i></span>
             </a>
             <div class="project-body">
-              <span class="cat">Automotive</span>
-              <h3>Eltawkeel</h3>
-              <p>Car marketplace to search, compare, finance &amp; insure new cars — with advanced filters and full Arabic RTL support.</p>
+              <span class="cat" data-i18n="catAuto">Automotive</span>
+              <h3 data-i18n="p14Title">Eltawkeel</h3>
+              <p data-i18n="p14Desc">Car marketplace to search, compare, finance &amp; insure new cars — with advanced filters and full Arabic RTL support.</p>
               <div class="project-foot">
                 <div class="chips"><span>Marketplace</span><span>RTL</span><span>Responsive</span></div>
                 <a class="visit" href="https://eltawkeel.com/ar" target="_blank" rel="noopener" aria-label="Visit Eltawkeel"><i class="fas fa-arrow-right"></i></a>
@@ -202,14 +206,14 @@
           <!-- BAIC Egypt -->
           <article class="project-card reveal" data-category="automotive">
             <a class="project-thumb" href="https://baic-egypt.com/" target="_blank" rel="noopener">
-              <span class="tag-new">New</span>
+              <span class="tag-new" data-i18n="tagNew">New</span>
               <img src="img/projects/15.jpg" alt="BAIC Egypt website" loading="lazy">
-              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+              <span class="thumb-cta"><span data-i18n="visitSite">Visit Website</span> <i class="fas fa-arrow-right"></i></span>
             </a>
             <div class="project-body">
-              <span class="cat">Automotive</span>
-              <h3>BAIC Egypt</h3>
-              <p>Official website of BAIC in Egypt — showcasing models, specs and dealer services with a premium, modern look.</p>
+              <span class="cat" data-i18n="catAuto">Automotive</span>
+              <h3 data-i18n="p15Title">BAIC Egypt</h3>
+              <p data-i18n="p15Desc">Official website of BAIC in Egypt — showcasing models, specs and dealer services with a premium, modern look.</p>
               <div class="project-foot">
                 <div class="chips"><span>Brand Site</span><span>Models</span><span>Animations</span></div>
                 <a class="visit" href="https://baic-egypt.com/" target="_blank" rel="noopener" aria-label="Visit BAIC Egypt"><i class="fas fa-arrow-right"></i></a>
@@ -220,14 +224,14 @@
           <!-- Kasrawy Group -->
           <article class="project-card reveal" data-category="corporate">
             <a class="project-thumb" href="https://www.kasrawygroup.com/" target="_blank" rel="noopener">
-              <span class="tag-new">New</span>
+              <span class="tag-new" data-i18n="tagNew">New</span>
               <img src="img/projects/16.jpg" alt="Kasrawy Group website" loading="lazy">
-              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+              <span class="thumb-cta"><span data-i18n="visitSite">Visit Website</span> <i class="fas fa-arrow-right"></i></span>
             </a>
             <div class="project-body">
-              <span class="cat">Corporate</span>
-              <h3>Kasrawy Group</h3>
-              <p>Corporate website for one of Egypt's leading groups in automotive, real estate, tourism &amp; logistics.</p>
+              <span class="cat" data-i18n="catCorp">Corporate</span>
+              <h3 data-i18n="p16Title">Kasrawy Group</h3>
+              <p data-i18n="p16Desc">Corporate website for one of Egypt's leading groups in automotive, real estate, tourism &amp; logistics.</p>
               <div class="project-foot">
                 <div class="chips"><span>Corporate</span><span>Multi-brand</span><span>Responsive</span></div>
                 <a class="visit" href="https://www.kasrawygroup.com/" target="_blank" rel="noopener" aria-label="Visit Kasrawy Group"><i class="fas fa-arrow-right"></i></a>
@@ -238,14 +242,14 @@
           <!-- Takween AI -->
           <article class="project-card reveal" data-category="corporate">
             <a class="project-thumb" href="https://takweenai.com/#/en" target="_blank" rel="noopener">
-              <span class="tag-new">New</span>
+              <span class="tag-new" data-i18n="tagNew">New</span>
               <img src="img/projects/17.jpg" alt="Takween Advanced Industries website" loading="lazy">
-              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+              <span class="thumb-cta"><span data-i18n="visitSite">Visit Website</span> <i class="fas fa-arrow-right"></i></span>
             </a>
             <div class="project-body">
-              <span class="cat">Industrial</span>
-              <h3>Takween Advanced Industries</h3>
-              <p>Bilingual corporate website for a Tadawul-listed Saudi leader in eco-friendly plastic packaging, with live share-price data.</p>
+              <span class="cat" data-i18n="catInd">Industrial</span>
+              <h3 data-i18n="p17Title">Takween Advanced Industries</h3>
+              <p data-i18n="p17Desc">Bilingual corporate website for a Tadawul-listed Saudi leader in eco-friendly plastic packaging, with live share-price data.</p>
               <div class="project-foot">
                 <div class="chips"><span>Corporate</span><span>SPA</span><span>AR / EN</span></div>
                 <a class="visit" href="https://takweenai.com/#/en" target="_blank" rel="noopener" aria-label="Visit Takween Advanced Industries"><i class="fas fa-arrow-right"></i></a>
@@ -257,12 +261,12 @@
           <article class="project-card reveal" data-category="corporate">
             <a class="project-thumb" href="https://egyptssc.com/" target="_blank" rel="noopener">
               <img src="img/projects/13.jpg" alt="Egypt SSC website" loading="lazy">
-              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+              <span class="thumb-cta"><span data-i18n="visitSite">Visit Website</span> <i class="fas fa-arrow-right"></i></span>
             </a>
             <div class="project-body">
-              <span class="cat">Corporate</span>
-              <h3>Egypt SSC</h3>
-              <p>Corporate website for a professional security &amp; guarding services company — bold, dark visuals with clear calls to action.</p>
+              <span class="cat" data-i18n="catCorp">Corporate</span>
+              <h3 data-i18n="p13Title">Egypt SSC</h3>
+              <p data-i18n="p13Desc">Corporate website for a professional security &amp; guarding services company — bold, dark visuals with clear calls to action.</p>
               <div class="project-foot">
                 <div class="chips"><span>Corporate</span><span>Security</span><span>AR / EN</span></div>
                 <a class="visit" href="https://egyptssc.com/" target="_blank" rel="noopener" aria-label="Visit Egypt SSC"><i class="fas fa-arrow-right"></i></a>
@@ -274,12 +278,12 @@
           <article class="project-card reveal" data-category="automotive">
             <a class="project-thumb" href="https://jetouregypt.com/" target="_blank" rel="noopener">
               <img src="img/projects/12.jpg" alt="Jetour Egypt website" loading="lazy">
-              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+              <span class="thumb-cta"><span data-i18n="visitSite">Visit Website</span> <i class="fas fa-arrow-right"></i></span>
             </a>
             <div class="project-body">
-              <span class="cat">Automotive</span>
-              <h3>Jetour Egypt</h3>
-              <p>Official Jetour Egypt website presenting the car line-up, features and booking in a bold automotive style.</p>
+              <span class="cat" data-i18n="catAuto">Automotive</span>
+              <h3 data-i18n="p12Title">Jetour Egypt</h3>
+              <p data-i18n="p12Desc">Official Jetour Egypt website presenting the car line-up, features and booking in a bold automotive style.</p>
               <div class="project-foot">
                 <div class="chips"><span>Brand Site</span><span>AR / EN</span></div>
                 <a class="visit" href="https://jetouregypt.com/" target="_blank" rel="noopener" aria-label="Visit Jetour Egypt"><i class="fas fa-arrow-right"></i></a>
@@ -291,12 +295,12 @@
           <article class="project-card reveal" data-category="corporate">
             <a class="project-thumb" href="https://www.nahdetmisr.com/en/home" target="_blank" rel="noopener">
               <img src="img/projects/9.jpg" alt="Nahdet Misr website" loading="lazy">
-              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+              <span class="thumb-cta"><span data-i18n="visitSite">Visit Website</span> <i class="fas fa-arrow-right"></i></span>
             </a>
             <div class="project-body">
-              <span class="cat">Publishing</span>
-              <h3>Nahdet Misr</h3>
-              <p>Website for one of Egypt's largest publishing houses — rich content, books and bilingual navigation.</p>
+              <span class="cat" data-i18n="catPub">Publishing</span>
+              <h3 data-i18n="p9Title">Nahdet Misr</h3>
+              <p data-i18n="p9Desc">Website for one of Egypt's largest publishing houses — rich content, books and bilingual navigation.</p>
               <div class="project-foot">
                 <div class="chips"><span>Publishing</span><span>AR / EN</span></div>
                 <a class="visit" href="https://www.nahdetmisr.com/en/home" target="_blank" rel="noopener" aria-label="Visit Nahdet Misr"><i class="fas fa-arrow-right"></i></a>
@@ -308,12 +312,12 @@
           <article class="project-card reveal" data-category="corporate">
             <a class="project-thumb" href="https://fintech-egypt.com/" target="_blank" rel="noopener">
               <img src="img/projects/11.jpg" alt="Fintech Egypt website" loading="lazy">
-              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+              <span class="thumb-cta"><span data-i18n="visitSite">Visit Website</span> <i class="fas fa-arrow-right"></i></span>
             </a>
             <div class="project-body">
-              <span class="cat">Fintech</span>
-              <h3>Fintech Egypt</h3>
-              <p>Platform website for the fintech ecosystem in Egypt, with news, events and resources.</p>
+              <span class="cat" data-i18n="catFin">Fintech</span>
+              <h3 data-i18n="p11Title">Fintech Egypt</h3>
+              <p data-i18n="p11Desc">Platform website for the fintech ecosystem in Egypt, with news, events and resources.</p>
               <div class="project-foot">
                 <div class="chips"><span>Fintech</span><span>Responsive</span></div>
                 <a class="visit" href="https://fintech-egypt.com/" target="_blank" rel="noopener" aria-label="Visit Fintech Egypt"><i class="fas fa-arrow-right"></i></a>
@@ -325,12 +329,12 @@
           <article class="project-card reveal" data-category="corporate">
             <a class="project-thumb" href="https://dev-iconcreations.com/2024/air-master/public/en" target="_blank" rel="noopener">
               <img src="img/projects/10.jpg" alt="Air Master website" loading="lazy">
-              <span class="thumb-cta">Visit Website <i class="fas fa-arrow-right"></i></span>
+              <span class="thumb-cta"><span data-i18n="visitSite">Visit Website</span> <i class="fas fa-arrow-right"></i></span>
             </a>
             <div class="project-body">
-              <span class="cat">Corporate</span>
-              <h3>Air Master</h3>
-              <p>Product-focused company website with a clean catalog layout and smooth browsing experience.</p>
+              <span class="cat" data-i18n="catCorp">Corporate</span>
+              <h3 data-i18n="p10Title">Air Master</h3>
+              <p data-i18n="p10Desc">Product-focused company website with a clean catalog layout and smooth browsing experience.</p>
               <div class="project-foot">
                 <div class="chips"><span>Catalog</span><span>AR / EN</span></div>
                 <a class="visit" href="https://dev-iconcreations.com/2024/air-master/public/en" target="_blank" rel="noopener" aria-label="Visit Air Master"><i class="fas fa-arrow-right"></i></a>
@@ -342,12 +346,12 @@
           <article class="project-card reveal" data-category="apps">
             <a class="project-thumb" href="https://ahmed-elshami.github.io/E-commerce_app/" target="_blank" rel="noopener">
               <img src="img/projects/7.jpg" alt="E-commerce React app" loading="lazy">
-              <span class="thumb-cta">Live Demo <i class="fas fa-arrow-right"></i></span>
+              <span class="thumb-cta"><span data-i18n="liveDemo">Live Demo</span> <i class="fas fa-arrow-right"></i></span>
             </a>
             <div class="project-body">
-              <span class="cat">Web App</span>
-              <h3>E-commerce App</h3>
-              <p>React.js e-commerce application with product listing, cart and API integration.</p>
+              <span class="cat" data-i18n="catApp">Web App</span>
+              <h3 data-i18n="p7Title">E-commerce App</h3>
+              <p data-i18n="p7Desc">React.js e-commerce application with product listing, cart and API integration.</p>
               <div class="project-foot">
                 <div class="chips"><span>React.js</span><span>API</span></div>
                 <a class="visit" href="https://ahmed-elshami.github.io/E-commerce_app/" target="_blank" rel="noopener" aria-label="Open E-commerce App"><i class="fas fa-arrow-right"></i></a>
@@ -363,47 +367,47 @@
     <section id="contact">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Contact</span>
-          <h2>Have a project <span class="gradient-text">in mind?</span></h2>
-          <p>Let's build something great together. Drop me a message and I'll reply as soon as possible.</p>
+          <span class="eyebrow" data-i18n="contactEyebrow">Contact</span>
+          <h2 data-i18n-html="contactTitleHtml">Have a project <span class="gradient-text">in mind?</span></h2>
+          <p data-i18n="contactSub">Let's build something great together. Drop me a message and I'll reply as soon as possible.</p>
         </div>
 
         <div class="contact-grid">
           <div class="contact-cards reveal">
             <a class="contact-card" href="mailto:ahmed.n.alshamy@gmail.com">
               <span class="ic"><i class="fas fa-envelope"></i></span>
-              <span><small>Email</small><strong>ahmed.n.alshamy@gmail.com</strong></span>
+              <span><small data-i18n="cEmail">Email</small><strong dir="ltr">ahmed.n.alshamy@gmail.com</strong></span>
             </a>
             <a class="contact-card" href="tel:+201278595739">
               <span class="ic"><i class="fas fa-phone-alt"></i></span>
-              <span><small>Phone</small><strong>+20 127 859 5739</strong></span>
+              <span><small data-i18n="cPhone">Phone</small><strong dir="ltr">+20 127 859 5739</strong></span>
             </a>
             <a class="contact-card" href="https://wa.me/201278595739" target="_blank" rel="noopener">
               <span class="ic"><i class="fab fa-whatsapp"></i></span>
-              <span><small>WhatsApp</small><strong>Chat with me</strong></span>
+              <span><small data-i18n="cWhatsapp">WhatsApp</small><strong data-i18n="cWhatsappVal">Chat with me</strong></span>
             </a>
             <a class="contact-card" href="https://www.linkedin.com/in/ahmed-elshamy-001233220" target="_blank" rel="noopener">
               <span class="ic"><i class="fab fa-linkedin-in"></i></span>
-              <span><small>LinkedIn</small><strong>Ahmed Elshamy</strong></span>
+              <span><small data-i18n="cLinkedin">LinkedIn</small><strong data-i18n="cLinkedinVal">Ahmed Elshamy</strong></span>
             </a>
           </div>
 
           <form id="my-form" class="contact-form reveal" action="https://formspree.io/f/mdorgzdq" method="POST">
             <div class="form-row">
               <div class="field">
-                <label for="name">Your Name</label>
-                <input id="name" name="name" type="text" required placeholder="John Doe" autocomplete="name">
+                <label for="name" data-i18n="fName">Your Name</label>
+                <input id="name" name="name" type="text" required placeholder="John Doe" data-i18n-placeholder="fNamePh" autocomplete="name">
               </div>
               <div class="field">
-                <label for="email">Your Email</label>
-                <input id="email" name="email" type="email" required placeholder="john@example.com" autocomplete="email">
+                <label for="email" data-i18n="fEmail">Your Email</label>
+                <input id="email" name="email" type="email" required placeholder="john@example.com" data-i18n-placeholder="fEmailPh" autocomplete="email">
               </div>
             </div>
             <div class="field">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" required placeholder="Tell me about your project..."></textarea>
+              <label for="message" data-i18n="fMsg">Message</label>
+              <textarea id="message" name="message" required placeholder="Tell me about your project..." data-i18n-placeholder="fMsgPh"></textarea>
             </div>
-            <button id="my-form-button" class="btn btn-primary" type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+            <button id="my-form-button" class="btn btn-primary" type="submit"><i class="fas fa-paper-plane"></i> <span data-i18n="fSend">Send Message</span></button>
             <p id="my-form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -414,7 +418,7 @@
   <!-- ================= FOOTER ================= -->
   <footer class="footer">
     <div class="container">
-      <p>&copy; <span id="year"></span> Ahmed Elshamy. Crafted with <i class="fas fa-heart" style="color:#ef4444"></i> &amp; code.</p>
+      <p data-i18n-html="footerHtml">&copy; <span id="year"></span> Ahmed Elshamy. Crafted with <i class="fas fa-heart" style="color:#ef4444"></i> &amp; code.</p>
       <div class="social">
         <a href="https://github.com/Ahmed-Elshami" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
         <a href="https://www.linkedin.com/in/ahmed-elshamy-001233220" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
@@ -429,6 +433,7 @@
   <script src="js/typed.umd.js"></script>
   <script src="js/particles.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

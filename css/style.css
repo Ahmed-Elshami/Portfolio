@@ -1,7 +1,7 @@
 /* =========================================================
    Ahmed Elshamy — Portfolio
    ========================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 :root {
   --bg: #0b0f14;
@@ -119,6 +119,14 @@ button, input, textarea { font: inherit; color: inherit; }
   cursor: pointer; transition: border-color 0.3s, color 0.3s, transform 0.3s;
 }
 .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+.lang-btn {
+  height: 42px; padding: 0 0.9rem; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface);
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.5px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+.lang-btn:hover { border-color: var(--accent); color: var(--accent); }
 .menu-toggle { display: none; }
 
 /* ---------- Hero ---------- */
@@ -415,4 +423,34 @@ a.contact-card:hover { border-color: var(--accent); transform: translateX(6px); 
   .footer .container { justify-content: center; text-align: center; }
   .hero h1 { letter-spacing: -0.5px; }
   .about-img::before { inset: 12px -10px -10px 12px; }
+}
+
+/* ---------- RTL (Arabic) ---------- */
+[dir="rtl"] body { font-family: 'Cairo', 'Poppins', system-ui, -apple-system, sans-serif; }
+[dir="rtl"] .brand,
+[dir="rtl"] .hero h1,
+[dir="rtl"] .section-head h2,
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .project-body .cat,
+[dir="rtl"] .tag-new { letter-spacing: 0; }
+
+[dir="rtl"] .scroll-progress { left: auto; right: 0; }
+[dir="rtl"] .stat + .stat { border-left: none; border-right: 1px solid var(--border); }
+[dir="rtl"] .about-img::before { inset: 18px 18px -18px -18px; }
+[dir="rtl"] .about-img .exp-badge { left: auto; right: -1.5rem; }
+[dir="rtl"] .tag-new { left: auto; right: 0.9rem; }
+[dir="rtl"] .filter-btn .count { margin-left: 0; margin-right: 0.35rem; }
+[dir="rtl"] .thumb-cta i,
+[dir="rtl"] .visit i { transform: scaleX(-1); }
+[dir="rtl"] .visit:hover { transform: rotate(45deg); }
+[dir="rtl"] a.contact-card:hover { transform: translateX(-6px); }
+[dir="rtl"] #topBtn { right: auto; left: 1.4rem; }
+[dir="rtl"] .wa-float { left: auto; right: 1.4rem; }
+
+@media (max-width: 860px) {
+  [dir="rtl"] .stat:nth-child(3) { border-right: none; }
+  [dir="rtl"] .about-img .exp-badge { right: 1rem; }
+}
+@media (max-width: 600px) {
+  [dir="rtl"] .about-img::before { inset: 12px 12px -10px -10px; }
 }

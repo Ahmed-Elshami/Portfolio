@@ -23,13 +23,63 @@
   });
 
   /* ---------- Typed text ---------- */
-  if (window.Typed) {
-    new Typed('#typed', {
-      strings: ['Front-end Developer', 'React.js Developer', 'Next.js Developer', 'UI Developer', 'Creative Web Designer'],
+  let typedInstance = null;
+  const initTyped = strings => {
+    if (!window.Typed) return;
+    if (typedInstance) typedInstance.destroy();
+    const target = $('#typed');
+    if (target) target.textContent = '';
+    typedInstance = new Typed('#typed', {
+      strings,
       typeSpeed: 60,
       backSpeed: 35,
       backDelay: 1600,
       loop: true
+    });
+  };
+
+  /* ---------- Language (EN / AR) ---------- */
+  const langBtn = $('#langToggle');
+  const dict = window.I18N || {};
+  const t = key => (dict[root.lang] && dict[root.lang][key]) || (dict.en && dict.en[key]) || '';
+
+  const applyLang = lang => {
+    const l = lang === 'ar' ? 'ar' : 'en';
+    const d = dict[l] || dict.en;
+    root.lang = l;
+    root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    localStorage.setItem('lang', l);
+    if (d.pageTitle) document.title = d.pageTitle;
+
+    $$('[data-i18n]').forEach(el => {
+      const val = d[el.dataset.i18n];
+      if (val !== undefined) el.textContent = val;
+    });
+    $$('[data-i18n-html]').forEach(el => {
+      const val = d[el.dataset.i18nHtml];
+      if (val !== undefined) el.innerHTML = val;
+    });
+    $$('[data-i18n-placeholder]').forEach(el => {
+      const val = d[el.dataset.i18nPlaceholder];
+      if (val !== undefined) el.placeholder = val;
+    });
+
+    const yearEl = $('#year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    if (langBtn) {
+      langBtn.innerHTML = l === 'ar'
+        ? '<i class="fas fa-globe"></i> EN'
+        : '<i class="fas fa-globe"></i> AR';
+      langBtn.setAttribute('aria-label', l === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+    }
+
+    if (d.heroTyped) initTyped(d.heroTyped);
+  };
+
+  if (langBtn) {
+    langBtn.addEventListener('click', () => {
+      applyLang(root.lang === 'ar' ? 'en' : 'ar');
     });
   }
 
@@ -127,8 +177,8 @@
     });
   });
 
-  /* ---------- Year ---------- */
-  $('#year').textContent = new Date().getFullYear();
+  /* ---------- Initialize language ---------- */
+  applyLang(root.lang || localStorage.getItem('lang') || 'en');
 
   /* ---------- Contact form (Formspree) ---------- */
   const form = $('#my-form');
@@ -139,7 +189,7 @@
     status.className = '';
     status.textContent = '';
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${t('fSending')}`;
     try {
       const res = await fetch(form.action, {
         method: 'POST',
@@ -148,21 +198,21 @@
       });
       if (res.ok) {
         status.className = 'ok';
-        status.textContent = 'Thanks! Your message has been sent — I\'ll get back to you soon.';
+        status.textContent = t('fOk');
         form.reset();
       } else {
         const data = await res.json().catch(() => ({}));
         status.className = 'err';
         status.textContent = data.errors
           ? data.errors.map(er => er.message).join(', ')
-          : 'Oops! There was a problem submitting your form.';
+          : t('fErr');
       }
     } catch (_) {
       status.className = 'err';
-      status.textContent = 'Network error. Please try again or reach me on WhatsApp.';
+      status.textContent = t('fNetErr');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+      submitBtn.innerHTML = `<i class="fas fa-paper-plane"></i> <span data-i18n="fSend">${t('fSend')}</span>`;
     }
   });
 })();
